@@ -1,65 +1,102 @@
 <!doctype html>
 <html lang="en">
   <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#123c2d">
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Get ready for Tic Tac Crazy: a wonderfully unpredictable twist on tic-tac-toe."
+    />
     <title>Tic Tac Crazy</title>
-    <link rel="stylesheet" href="/src/style.css">
-    <script type="module" src="/src/main.js"></script>
+    <link rel="stylesheet" href="./style.css" />
+    <script type="module" src="./src/menu.js"></script>
   </head>
   <body>
-    <main class="game">
-      <header class="game-header">
-        <p class="eyebrow">A twist on a classic</p>
-        <h1>Tic Tac Crazy</h1>
-        <p class="subtitle">Make three in a row. Use your items wisely.</p>
-      </header>
-
-      <section class="game-panel" aria-label="Game">
-        <div class="game-toolbar">
-          <p id="status" class="status" aria-live="polite"></p>
-          <button id="restart" class="restart" type="button">New game</button>
+    <main>
+      <section class="start-screen" id="start-screen" aria-labelledby="game-title">
+        <div class="topline">
+          <span class="game-tag"><span class="tag-dot"></span> THE CLASSIC, UNLEASHED</span>
+          <span class="round-label">A TWO-PLAYER PARTY GAME</span>
         </div>
 
-        <div id="board" class="board" role="group" aria-label="Game board"></div>
+        <div class="hero">
+          <div class="hero-copy">
+            <p class="eyebrow">READY, SET, GET A LITTLE CRAZY</p>
+            <h1 id="game-title">TIC TAC<br /><span>CRAZY!</span></h1>
+            <p class="intro">
+              Three in a row is just the beginning. Bring your best moves and
+              expect the unexpected.
+            </p>
+            <div class="actions">
+              <button class="button button-primary" id="play-button" type="button">
+                <span>PLAY NOW</span><span class="button-arrow" aria-hidden="true">→</span>
+              </button>
+              <button
+                class="button button-secondary"
+                id="how-to-play-button"
+                type="button"
+                aria-expanded="false"
+                aria-controls="how-to-play"
+              >
+                HOW TO PLAY
+              </button>
+            </div>
+            <p class="player-note"><span aria-hidden="true">✦</span> Grab a friend. Take turns. Make a mess.</p>
+          </div>
 
-        <div class="controls">
-          <div class="mode-row" role="group" aria-label="Game mode">
-            <button class="mode-button active" type="button" data-game-mode="players" aria-pressed="true">2 players</button>
-            <button class="mode-button" type="button" data-game-mode="computer" aria-pressed="false">vs Computer</button>
+          <div class="board-wrap" aria-label="Decorative preview of the game board">
+            <div class="board-glow"></div>
+            <div class="board" aria-hidden="true">
+              <div class="cell mark-x"><span>X</span></div>
+              <div class="cell mark-o"><span>O</span></div>
+              <div class="cell mark-star"><span>✦</span></div>
+              <div class="cell mark-o"><span>O</span></div>
+              <div class="cell mark-bolt"><span>↯</span></div>
+              <div class="cell mark-x"><span>X</span></div>
+              <div class="cell mark-star"><span>✦</span></div>
+              <div class="cell mark-x"><span>X</span></div>
+              <div class="cell mark-o"><span>O</span></div>
+            </div>
+            <span class="spark spark-one" aria-hidden="true">✳</span>
+            <span class="spark spark-two" aria-hidden="true">✦</span>
+            <span class="spark spark-three" aria-hidden="true">✳</span>
+            <span class="board-caption">NO TWO GAMES<br />ARE THE SAME</span>
           </div>
-          <div id="difficulty-controls" class="difficulty-controls" role="group" aria-label="Computer difficulty" hidden>
-            <button class="difficulty-button active" type="button" data-difficulty="easy" aria-pressed="true">Easy</button>
-            <button class="difficulty-button" type="button" data-difficulty="medium" aria-pressed="false">Medium</button>
-            <button class="difficulty-button" type="button" data-difficulty="hard" aria-pressed="false">Hard</button>
-            <button class="difficulty-button" type="button" data-difficulty="insane" aria-pressed="false">Insane</button>
-          </div>
-          <p class="controls-label">Choose a move</p>
-          <div class="item-modes" role="group" aria-label="Move type">
-            <button class="item-mode active" type="button" data-item-mode="mark" aria-pressed="true">X / O</button>
-            <button class="item-mode" type="button" data-item-mode="sword" aria-pressed="false">
-              <span class="mode-icon" aria-hidden="true"></span>Sword
-            </button>
-            <button class="item-mode" type="button" data-item-mode="gun" aria-pressed="false">
-              <span class="mode-icon" aria-hidden="true"></span>Gun
-            </button>
-            <button class="item-mode" type="button" data-item-mode="triangle" aria-pressed="false">
-              <span class="mode-icon" aria-hidden="true"></span>Illuminati
-            </button>
-          </div>
-          <p id="help" class="help"></p>
         </div>
 
-        <p id="message" class="message" aria-live="polite"></p>
+        <section class="how-to-play" id="how-to-play" hidden>
+          <div>
+            <span class="tip-number">01</span>
+            <p><strong>Take turns</strong><br />Two players, one board. X goes first.</p>
+          </div>
+          <div>
+            <span class="tip-number">02</span>
+            <p><strong>Mix it up</strong><br />Use your pieces and items to shake up the board.</p>
+          </div>
+          <div>
+            <span class="tip-number">03</span>
+            <p><strong>Get three in a row</strong><br />Line up your marks to win!</p>
+          </div>
+        </section>
 
-        <div class="inventories" aria-label="Remaining items">
-          <p id="inventory-X"></p>
-          <p id="inventory-O"></p>
-        </div>
+        <footer class="footer">
+          <span>TIC TAC CRAZY</span>
+          <span>GOOD LUCK OUT THERE <span class="footer-star" aria-hidden="true">✦</span></span>
+        </footer>
       </section>
 
-      <footer>Take turns, place pieces, and change the board with your items.</footer>
+      <section class="game-screen" id="game-screen" aria-live="polite" hidden>
+        <p class="eyebrow">LET THE CHAOS BEGIN</p>
+        <h1>GAME ON<span>!</span></h1>
+        <p id="game-status">
+          Your game will appear here. Connect your game UI to the Play button
+          event to get started.
+        </p>
+        <button class="button button-secondary" id="back-button" type="button">
+          BACK TO MENU
+        </button>
+        <div id="game-root" tabindex="-1"></div>
+      </section>
     </main>
   </body>
 </html>

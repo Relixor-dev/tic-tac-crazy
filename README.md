@@ -3,6 +3,23 @@
 The gameplay rules live in `src/game.js` as a browser-compatible JavaScript
 module, separate from the start menu and rendering code.
 
+## Start menu
+
+Open `index.html` in a browser to view the responsive start menu. The Play
+button reveals `#game-root` and emits a `tic-tac-crazy:play` event so the game
+UI can mount there:
+
+```js
+window.addEventListener("tic-tac-crazy:play", (event) => {
+  const gameRoot = event.detail.root;
+  // Render the game UI inside gameRoot.
+});
+```
+
+The menu's How to Play button reveals a short rules overview. The menu and game
+rules are independent, so the rendering code can be added without changing the
+start screen.
+
 ## Rules implemented
 
 - The board is 3×3. Players alternate one action at a time; X goes first.
