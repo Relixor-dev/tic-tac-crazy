@@ -1,102 +1,245 @@
-<!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta
-      name="description"
-      content="Get ready for Tic Tac Crazy: a wonderfully unpredictable twist on tic-tac-toe."
-    />
-    <title>Tic Tac Crazy</title>
-    <link rel="stylesheet" href="./style.css" />
-    <script type="module" src="./src/menu.js"></script>
-  </head>
-  <body>
-    <main>
-      <section class="start-screen" id="start-screen" aria-labelledby="game-title">
-        <div class="topline">
-          <span class="game-tag"><span class="tag-dot"></span> THE CLASSIC, UNLEASHED</span>
-          <span class="round-label">A TWO-PLAYER PARTY GAME</span>
-        </div>
+<!DOCTYPE html>
+<html lang="en" data-theme="emerald">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tic Tac Crazy</title>
+  <link rel="preconnect" href="https://googleapis.com" />
+  <link rel="preconnect" href="https://gstatic.com" crossorigin />
+  <link href="https://googleapis.com/css2?family=Fredoka:wght@600;700&family=Outfit:wght@500;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="bg-decor" class="bg-decor" aria-hidden="true"></div>
 
-        <div class="hero">
-          <div class="hero-copy">
-            <p class="eyebrow">READY, SET, GET A LITTLE CRAZY</p>
-            <h1 id="game-title">TIC TAC<br /><span>CRAZY!</span></h1>
-            <p class="intro">
-              Three in a row is just the beginning. Bring your best moves and
-              expect the unexpected.
-            </p>
-            <div class="actions">
-              <button class="button button-primary" id="play-button" type="button">
-                <span>PLAY NOW</span><span class="button-arrow" aria-hidden="true">→</span>
-              </button>
-              <button
-                class="button button-secondary"
-                id="how-to-play-button"
-                type="button"
-                aria-expanded="false"
-                aria-controls="how-to-play"
-              >
-                HOW TO PLAY
-              </button>
-            </div>
-            <p class="player-note"><span aria-hidden="true">✦</span> Grab a friend. Take turns. Make a mess.</p>
-          </div>
+  <button id="top-profile-badge" type="button" class="profile-pill" title="Edit Profile">
+    <div id="top-avatar-wrap" class="avatar-circle avatar-sm">
+      <img id="top-avatar-img" class="hidden" alt="Profile avatar" />
+      <span id="top-avatar-fallback">?</span>
+    </div>
+    <div class="profile-pill-text">
+      <span id="top-username-label" class="profile-pill-name">Guest</span>
+      <span class="profile-pill-sub">Edit Profile</span>
+    </div>
+  </button>
 
-          <div class="board-wrap" aria-label="Decorative preview of the game board">
-            <div class="board-glow"></div>
-            <div class="board" aria-hidden="true">
-              <div class="cell mark-x"><span>X</span></div>
-              <div class="cell mark-o"><span>O</span></div>
-              <div class="cell mark-star"><span>✦</span></div>
-              <div class="cell mark-o"><span>O</span></div>
-              <div class="cell mark-bolt"><span>↯</span></div>
-              <div class="cell mark-x"><span>X</span></div>
-              <div class="cell mark-star"><span>✦</span></div>
-              <div class="cell mark-x"><span>X</span></div>
-              <div class="cell mark-o"><span>O</span></div>
-            </div>
-            <span class="spark spark-one" aria-hidden="true">✳</span>
-            <span class="spark spark-two" aria-hidden="true">✦</span>
-            <span class="spark spark-three" aria-hidden="true">✳</span>
-            <span class="board-caption">NO TWO GAMES<br />ARE THE SAME</span>
-          </div>
-        </div>
+  <div id="toast" class="toast hidden" role="status"></div>
 
-        <section class="how-to-play" id="how-to-play" hidden>
-          <div>
-            <span class="tip-number">01</span>
-            <p><strong>Take turns</strong><br />Two players, one board. X goes first.</p>
-          </div>
-          <div>
-            <span class="tip-number">02</span>
-            <p><strong>Mix it up</strong><br />Use your pieces and items to shake up the board.</p>
-          </div>
-          <div>
-            <span class="tip-number">03</span>
-            <p><strong>Get three in a row</strong><br />Line up your marks to win!</p>
-          </div>
-        </section>
+  <main id="start-menu" class="menu-card">
+    <div id="logo-wrapper" class="logo-wrapper" title="Click me!">
+      <h1 class="game-title">TIC TAC <span id="crazy-badge" class="crazy-text">CRAZY</span></h1>
+    </div>
 
-        <footer class="footer">
-          <span>TIC TAC CRAZY</span>
-          <span>GOOD LUCK OUT THERE <span class="footer-star" aria-hidden="true">✦</span></span>
-        </footer>
-      </section>
+    <div class="menu-buttons">
+      <button id="btn-pvp" type="button" class="btn btn-primary">Play vs Friend</button>
+      <button id="btn-ai" type="button" class="btn btn-secondary">Play vs Bot</button>
 
-      <section class="game-screen" id="game-screen" aria-live="polite" hidden>
-        <p class="eyebrow">LET THE CHAOS BEGIN</p>
-        <h1>GAME ON<span>!</span></h1>
-        <p id="game-status">
-          Your game will appear here. Connect your game UI to the Play button
-          event to get started.
-        </p>
-        <button class="button button-secondary" id="back-button" type="button">
-          BACK TO MENU
+      <div class="secondary-grid">
+        <button id="btn-friends" type="button" class="btn btn-outline">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+            <circle cx="9" cy="7" r="4" />
+            <path d="M22 21v-2a4 4 0 0 0-3-3.87" />
+            <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+          </svg>
+          <span>Friends</span>
+          <span id="online-badge" class="pill-count" style="display: none;">0</span>
         </button>
-        <div id="game-root" tabindex="-1"></div>
-      </section>
-    </main>
-  </body>
+
+        <button id="btn-settings" type="button" class="btn btn-outline">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="3" />
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" />
+          </svg>
+          <span>Settings</span>
+        </button>
+
+        <button id="btn-rules" type="button" class="btn btn-outline">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10" />
+            <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3" />
+            <line x1="12" y1="17" x2="12.01" y2="17" />
+          </svg>
+          <span>How to Play</span>
+        </button>
+      </div>
+    </div>
+  </main>
+
+  <div id="friends-modal" class="modal hidden">
+    <div class="modal-content modal-wide">
+      <div class="modal-top-bar">
+        <h2>Friends & Chat</h2>
+        <button id="btn-close-friends" type="button" class="icon-close" aria-label="Close">X</button>
+      </div>
+
+      <form id="add-friend-form" class="add-friend-bar">
+        <input type="text" id="friend-username-input" placeholder="Enter friend's username..." maxlength="18" autocomplete="off" required />
+        <button type="submit" class="btn btn-primary btn-sm">+ Add</button>
+      </form>
+
+      <div class="friends-layout">
+        <div id="friends-list" class="friends-list"></div>
+
+        <div class="chat-panel">
+          <div class="chat-header">
+            <span id="chat-partner-name">Select a friend to chat</span>
+            <span id="chat-partner-status" class="status-tag"></span>
+          </div>
+          <div id="chat-messages" class="chat-messages">
+            <p class="chat-empty">Add a friend and click <strong>Chat</strong> to start messaging.</p>
+          </div>
+          <form id="chat-form" class="chat-input-bar">
+            <input type="text" id="chat-input" placeholder="Type a message..." autocomplete="off" disabled />
+            <button type="submit" id="btn-send-chat" class="btn btn-primary btn-sm" disabled>Send</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div id="settings-modal" class="modal hidden">
+    <div class="modal-content modal-has-scroll">
+      <div class="modal-top-bar">
+        <h2>Settings</h2>
+        <button id="btn-close-settings" type="button" class="icon-close" aria-label="Close">X</button>
+      </div>
+
+      <div class="modal-scroll-body">
+        <div class="settings-section">
+          <div class="setting-row" style="margin-bottom: 0.75rem;">
+            <label class="setting-label">Profile Picture</label>
+            <button type="button" id="btn-remove-avatar" class="text-link-btn hidden">Remove</button>
+          </div>
+
+          <div id="avatar-dropzone" class="avatar-dropzone" tabindex="0" role="button" aria-label="Upload or drop profile picture">
+            <input type="file" id="avatar-file-input" accept="image/*" class="hidden" />
+            <div id="settings-avatar-preview" class="avatar-circle avatar-lg">
+              <img id="settings-avatar-img" class="hidden" alt="Preview" />
+              <span id="settings-avatar-fallback">?</span>
+              <div id="avatar-upload-ring" class="upload-ring hidden"></div>
+              <div id="avatar-ready-badge" class="ready-badge hidden">✓</div>
+            </div>
+            <div class="dropzone-info">
+              <div id="dropzone-title" class="dropzone-title">Drag & drop image or click to browse</div>
+              <div id="dropzone-sub" class="dropzone-sub">PNG, JPG, GIF, or WebP</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="settings-section">
+          <div class="setting-row">
+            <label class="setting-label" for="player-username-input">Your Username</label>
+            <span id="current-username-badge" class="accent-val">Not set</span>
+          </div>
+          <div class="username-edit-bar">
+            <input type="text" id="player-username-input" placeholder="Enter your username..." maxlength="18" autocomplete="off" />
+            <button type="button" id="btn-apply-username" class="btn btn-primary btn-sm">Set</button>
+          </div>
+        </div>
+
+        <div class="settings-section">
+          <label class="setting-label">Color Theme</label>
+          <div class="theme-grid">
+            <button type="button" class="theme-chip active" data-theme-choice="emerald">Emerald</button>
+            <button type="button" class="theme-chip" data-theme-choice="neon">Neon Mint</button>
+            <button type="button" class="theme-chip" data-theme-choice="toxic">Toxic Lime</button>
+            <button type="button" class="theme-chip" data-theme-choice="forest">Deep Forest</button>
+          </div>
+        </div>
+
+        <div class="settings-section">
+          <div class="setting-row">
+            <div>
+              <div class="setting-label">Performance Mode</div>
+              <div class="setting-desc">Disables glow & collisions for smoother FPS</div>
+            </div>
+            <label class="switch">
+              <input type="checkbox" id="perf-mode-toggle" />
+              <span class="slider"></span>
+            </label>
+          </div>
+        </div>
+
+        <div class="settings-section" style="margin-bottom: 0;">
+          <div class="setting-row">
+            <label class="setting-label" for="particle-slider">Background X & O Count</label>
+            <span id="particle-count-label" class="accent-val">60</span>
+          </div>
+          <input type="range" id="particle-slider" min="0" max="500" value="60" class="range-slider" />
+        </div>
+      </div>
+
+      <button id="btn-save-settings" type="button" class="btn btn-primary" style="margin-top: 1.1rem;">Done</button>
+    </div>
+  </div>
+  <div id="rules-modal" class="modal hidden">
+    <div class="modal-content">
+      <div class="modal-top-bar">
+        <h2>How to Play</h2>
+        <button id="btn-close-rules" type="button" class="icon-close" aria-label="Close">X</button>
+      </div>
+
+      <div class="tutorial-steps">
+        <div class="step-card">
+          <div class="step-num">1</div>
+          <div class="step-info">
+            <h3>Line Up Three</h3>
+            <p>Take turns placing <strong>X</strong> or <strong>O</strong>. First to connect 3 horizontally, vertically, or diagonally wins.</p>
+          </div>
+        </div>
+
+        <div class="step-card">
+          <div class="step-num">2</div>
+          <div class="step-info">
+            <h3>Survive Crazy Events</h3>
+            <p>Watch out—mid-match chaos can randomly swap, lock, or shuffle tiles on the board!</p>
+          </div>
+        </div>
+
+        <div class="step-card">
+          <div class="step-num">3</div>
+          <div class="step-info">
+            <h3>Use Wildcards Wisely</h3>
+            <p>Special tiles can flip momentum in your favor. Plan two moves ahead so you don't get trapped.</p>
+          </div>
+        </div>
+      </div>
+
+      <button id="btn-got-it" type="button" class="btn btn-primary">Got It, Let's Play!</button>
+    </div>
+  </div>
+
+  <div id="username-gate-modal" class="modal hidden">
+    <div class="modal-content">
+      <div class="modal-top-bar">
+        <h2>Multiplayer Profile</h2>
+        <button id="btn-close-gate" type="button" class="icon-close" aria-label="Close">X</button>
+      </div>
+      <p class="setting-desc" style="font-size: 0.95rem; margin-bottom: 1rem;">
+        Choose a unique username before playing online or adding friends.
+      </p>
+      <form id="gate-username-form" class="add-friend-bar" style="margin-bottom: 0;">
+        <input
+          type="text"
+          id="gate-username-input"
+          placeholder="3–18 letters, numbers, or _"
+          minlength="3"
+          maxlength="18"
+          autocomplete="off"
+          required
+        />
+        <button type="submit" class="btn btn-primary btn-sm">Continue</button>
+      </form>
+    </div>
+  </div>
+
+  <section id="game-screen" class="menu-card hidden">
+    <h2 id="game-mode-title">Tic Tac Crazy</h2>
+    <div id="board" class="board-placeholder"></div>
+    <button id="btn-back-menu" type="button" class="btn btn-outline">Back to Menu</button>
+  </section>
+
+  <script src="./src/menu.js"></script>
+  <script type="module" src="./src/game.js"></script>
+</body>
 </html>

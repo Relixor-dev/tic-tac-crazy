@@ -1,24 +1,6 @@
 # Tic Tac Crazy
 
-The gameplay rules live in `src/game.js` as a browser-compatible JavaScript
-module, separate from the start menu and rendering code.
-
-## Start menu
-
-Open `index.html` in a browser to view the responsive start menu. The Play
-button reveals `#game-root` and emits a `tic-tac-crazy:play` event so the game
-UI can mount there:
-
-```js
-window.addEventListener("tic-tac-crazy:play", (event) => {
-  const gameRoot = event.detail.root;
-  // Render the game UI inside gameRoot.
-});
-```
-
-The menu's How to Play button reveals a short rules overview. The menu and game
-rules are independent, so the rendering code can be added without changing the
-start screen.
+A green-themed, interactive Tic Tac Toe game with physics background pieces, live color themes, a working friends list & chat drawer, and chaotic gameplay twists.
 
 ## Rules implemented
 
@@ -58,16 +40,3 @@ throws an error for an illegal action. Pass `{ random: yourRandomFunction }`
 as the third argument to `applyAction` to control triangle randomness.
 
 Run the rules tests with `npm test`.
-
-## Running the game
-
-Run `npm start` to serve the game at <http://localhost:5000>. In VS Code, select
-**Run Tic Tac Crazy (port 5000)** in Run and Debug to start the server and open
-the game in a Chrome debugging session.
-
-Choose **2 players** or **vs Computer**, then select a move type and a board
-cell. The Sword, Gun, and Illuminati buttons toggle back to X/O when clicked
-again. To use a placed sword or gun, tap one of your own weapons and then an
-occupied target in range; tap an owned Illuminati pyramid to activate it.
-Computer games use X for the human player and O for the computer. Choose Easy,
-Medium, Hard, or Insane before or during a game.

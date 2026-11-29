@@ -1,152 +1,18 @@
-export const BOARD_SIZE = 3;
-export const BOARD_CELLS = BOARD_SIZE * BOARD_SIZE;
-export const ITEMS = Object.freeze(["sword", "gun", "triangle"]);
+export function initGame(mode = 'pvp') {
+  const startMenu = document.getElementById('start-menu');
+  const gameScreen = document.getElementById('game-screen');
+  const gameModeTitle = document.getElementById('game-mode-title');
+  const board = document.getElementById('board');
 
-const PLAYERS = Object.freeze(["X", "O"]);
-const INITIAL_INVENTORY = Object.freeze({
-  sword: 2,
-  gun: 2,
-  triangle: 1,
-});
-const GUN_CORNERS = new Set([0, 2, 6, 8]);
+  if (startMenu) startMenu.classList.add('hidden');
+  if (gameScreen) gameScreen.classList.remove('hidden');
 
-export function createGame() {
-  return {
-    board: Array(BOARD_CELLS).fill(null),
-    currentPlayer: "X",
-    inventory: {
-      X: { ...INITIAL_INVENTORY },
-      O: { ...INITIAL_INVENTORY },
-    },
-    winner: null,
-    draw: false,
-  };
-}
-
-export function getLegalActions(game) {
-  if (game.winner || game.draw) {
-    return [];
+  if (gameModeTitle) {
+    gameModeTitle.textContent = mode === 'pvp' ? 'Player vs Friend' : 'Player vs Bot';
   }
 
-  const player = game.currentPlayer;
-  const actions = [];
-
-  for (let index = 0; index < BOARD_CELLS; index += 1) {
-    if (game.board[index] === null) {
-      actions.push({ type: "placeMark", index });
-
-      for (const item of ITEMS) {
-        if (
-          game.inventory[player][item] > 0 &&
-          canPlaceItem(item, index)
-        ) {
-          actions.push({ type: "placeItem", item, index });
-        }
-      }
-    }
-
-    const piece = game.board[index];
-    if (!isOwnedItem(piece, player)) {
-      continue;
-    }
-
-    if (piece.type === "triangle") {
-      actions.push({ type: "useItem", index });
-      continue;
-    }
-
-    for (let targetIndex = 0; targetIndex < BOARD_CELLS; targetIndex += 1) {
-      if (
-        game.board[targetIndex] !== null &&
-        canHit(piece.type, index, targetIndex)
-      ) {
-        actions.push({ type: "useItem", index, targetIndex });
-      }
-    }
-  }
-
-  return actions;
-}
-
-export function applyAction(game, action, options = {}) {
-  if (game.winner || game.draw) {
-    throw new Error("The game is already over.");
-  }
-  if (!action || typeof action !== "object") {
-    throw new TypeError("An action object is required.");
-  }
-
-  const next = {
-    ...game,
-    board: game.board.map((cell) =>
-      cell && typeof cell === "object" ? { ...cell } : cell,
-    ),
-    inventory: {
-      X: { ...game.inventory.X },
-      O: { ...game.inventory.O },
-    },
-  };
-  const player = game.currentPlayer;
-
-  switch (action.type) {
-    case "placeMark":
-      requireEmptyCell(next.board, action.index);
-      next.board[action.index] = player;
-      break;
-
-    case "placeItem":
-      requireEmptyCell(next.board, action.index);
-      if (!ITEMS.includes(action.item)) {
-        throw new Error("Unknown item.");
-      }
-      if (!canPlaceItem(action.item, action.index)) {
-        throw new Error(`A ${action.item} cannot be placed on that cell.`);
-      }
-      if (next.inventory[player][action.item] === 0) {
-        throw new Error(`Player ${player} has no ${action.item}s remaining.`);
-      }
-      next.inventory[player][action.item] -= 1;
-      next.board[action.index] = { type: action.item, owner: player };
-      break;
-
-    case "useItem": {
-      requireCellIndex(action.index);
-      const item = next.board[action.index];
-      if (!isOwnedItem(item, player)) {
-        throw new Error("You can only use an item you own.");
-      }
-
-      if (item.type === "triangle") {
-        next.board[action.index] = null;
-        removeRandomHalfForEachPlayer(next.board, getRandom(options));
-        break;
-      }
-
-      requireCellIndex(action.targetIndex);
-      if (
-        next.board[action.targetIndex] === null ||
-        !canHit(item.type, action.index, action.targetIndex)
-      ) {
-        throw new Error("That item cannot hit the selected cell.");
-      }
-      next.board[action.index] = null;
-      next.board[action.targetIndex] = null;
-      break;
-    }
-
-    default:
-      throw new Error("Unknown action.");
-  }
-
-  next.currentPlayer = player === "X" ? "O" : "X";
-  next.winner = findWinner(next.board);
-  next.draw = next.winner === null && getLegalActions(next).length === 0;
-  return next;
-}
-
-function canPlaceItem(item, index) {
-  if (!Number.isInteger(index) || index < 0 || index >= BOARD_CELLS) {
-    return false;
+  if (board) {
+    board.innerHTML = `<p>Mode: <strong>${mode.toUpperCase()}</strong> — Your friend can build the 3x3 board logic here!</p>`;
   }
   if (item === "sword") {
     return index !== 4;
@@ -271,4 +137,28 @@ function findWinner(board) {
     }
   }
   return null;
+}
+
+if (typeof window === 'undefined') {
+  const http = require('http');
+  const fs = require('fs');
+  const path = require('path');
+
+  http.createServer((req, res) => {
+    let filePath = '.' + (req.url === '/' ? '/index.html' : req.url);
+    const ext = path.extname(filePath);
+    const types = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.png': 'image/png' };
+
+    fs.readFile(filePath, (err, content) => {
+      if (err) {
+        res.writeHead(404);
+        res.end('File not found');
+      } else {
+        res.writeHead(200, { 'Content-Type': types[ext] || 'text/plain' });
+        res.end(content);
+      }
+    });
+  }).listen(5000, () => {
+    console.log('Game running at http://localhost:5000');
+  });
 }
