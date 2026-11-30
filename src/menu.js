@@ -885,10 +885,11 @@
   }
 
   if (btnPvp) {
-    btnPvp.addEventListener('click', (e) => {
-      if (!requireUsernameForMultiplayer(() => {})) {
-        e.stopImmediatePropagation();
-        e.preventDefault();
+    btnPvp.addEventListener('click', () => {
+      if (!requireUsernameForMultiplayer(() => {
+        document.dispatchEvent(new CustomEvent('ttc:start-game', { detail: { mode: 'players' } }));
+      })) {
+        return;
       }
     }, true);
   }

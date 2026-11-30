@@ -4,11 +4,15 @@ import { fileURLToPath } from "node:url";
 import path from "node:path";
 
 const root = path.dirname(fileURLToPath(import.meta.url));
+const port = Number(process.env.PORT ?? 5000);
 const files = new Map([
   ["/", ["index.html", "text/html; charset=utf-8"]],
   ["/index.html", ["index.html", "text/html; charset=utf-8"]],
+  ["/style.css", ["style.css", "text/css; charset=utf-8"]],
   ["/src/main.js", ["src/main.js", "text/javascript; charset=utf-8"]],
+  ["/src/menu.js", ["src/menu.js", "text/javascript; charset=utf-8"]],
   ["/src/computer.js", ["src/computer.js", "text/javascript; charset=utf-8"]],
+  ["/src/computer-worker.js", ["src/computer-worker.js", "text/javascript; charset=utf-8"]],
   ["/src/game.js", ["src/game.js", "text/javascript; charset=utf-8"]],
   ["/src/style.css", ["src/style.css", "text/css; charset=utf-8"]],
 ]);
@@ -47,6 +51,6 @@ server.on("error", (error) => {
   process.exitCode = 1;
 });
 
-server.listen(5000, () => {
-  console.log("Game running at http://localhost:5000");
+server.listen(port, () => {
+  console.log(`Game running at http://localhost:${port}`);
 });

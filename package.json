@@ -1,9 +1,9 @@
 {
   "name": "tic-tac-crazy",
-  "version": "1.0.0",
-  "description": "A chaotic green-themed Tic Tac Toe game",
+  "private": true,
   "type": "module",
   "scripts": {
+    "start": "node server.js",
     "test": "node --test"
   }
 }
