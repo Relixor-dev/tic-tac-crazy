@@ -42,6 +42,10 @@ export function chooseComputerAction(game, difficulty = "medium", random = Math.
       evaluateFollowup(next, action, player) +
       evaluateOpeningPreference(game, action);
 
+    if (action.type === "placeItem") {
+      score -= evaluateEarlyPowerupPenalty(game);
+    }
+
     if (next.winner === player) {
       score += 100_000;
     } else if (next.winner) {
@@ -96,11 +100,21 @@ function evaluateAction(game, next, action, player) {
     }
 
     let score = -18;
+    let removedTargets = 0;
     for (let index = 0; index < game.board.length; index += 1) {
       if (index === action.index || game.board[index] === null || next.board[index] !== null) {
         continue;
       }
+      removedTargets += 1;
       score += removalValue(game.board[index], player);
+    }
+    const opponent = player === "X" ? "O" : "X";
+    const threatReduction =
+      countImmediateWins(game, opponent) - countImmediateWins(next, opponent);
+    if (threatReduction > 0) {
+      score += threatReduction * 40;
+    } else if (removedTargets <= 1) {
+      score -= 20;
     }
     return score;
   }
@@ -115,6 +129,8 @@ function evaluateAction(game, next, action, player) {
 
 function evaluateTriangleUse(game, action, player) {
   const baseline = evaluatePosition(game.board, player);
+  const opponent = player === "X" ? "O" : "X";
+  const immediateThreats = countImmediateWins(game, opponent);
   let total = 0;
   const sampleCount = 24;
 
@@ -127,10 +143,20 @@ function evaluateTriangleUse(game, action, player) {
       }
     }
     if (next.winner) score += next.winner === player ? 100 : -100;
+    score += Math.max(0, immediateThreats - countImmediateWins(next, opponent)) * 40;
     total += score;
   }
 
   return total / sampleCount;
+}
+
+function evaluateEarlyPowerupPenalty(game) {
+  const occupiedCells = game.board.filter((cell) => cell !== null).length;
+  if (occupiedCells <= 1) return 28;
+  if (occupiedCells <= 3) return 24;
+  if (occupiedCells <= 5) return 20;
+  if (occupiedCells <= 7) return 12;
+  return 0;
 }
 
 function createSeededRandom(seed) {
@@ -186,19 +212,25 @@ function removalValue(cell, player) {
 
 function evaluateWeaponSetup(game, originIndex, player) {
   let bestTarget = 0;
+  let bestTargetCount = 0;
   for (const action of getLegalActions(game)) {
     if (action.type !== "useItem" || action.index !== originIndex) continue;
 
     const result = applyAction(game, action);
     let value = 0;
+    let targetCount = 0;
     for (let index = 0; index < game.board.length; index += 1) {
       if (index !== originIndex && game.board[index] !== null && result.board[index] === null) {
         value += removalValue(game.board[index], player);
+        targetCount += 1;
       }
     }
-    bestTarget = Math.max(bestTarget, value);
+    if (value > bestTarget) {
+      bestTarget = value;
+      bestTargetCount = targetCount;
+    }
   }
-  return Math.max(0, bestTarget);
+  return Math.max(0, bestTarget - (bestTargetCount === 1 ? 20 : 0));
 }
 
 function evaluateTriangleSetup(board, player) {

@@ -84,6 +84,51 @@ test("easy computer chooses a legal move using the supplied random source", () =
 });
 
 for (const difficulty of ["easy", "medium", "hard", "insane"]) {
+  test(`${difficulty} computer opens with a mark instead of placing a powerup`, () => {
+    for (let index = 0; index < 9; index += 1) {
+      const game = createGame();
+      game.board[index] = "X";
+      game.currentPlayer = "O";
+
+      assert.equal(chooseComputerAction(game, difficulty, () => 0).type, "placeMark");
+    }
+  });
+
+  test(`${difficulty} computer continues with marks after its first move`, () => {
+    const game = createGame();
+    game.board[0] = "X";
+    game.board[2] = "O";
+    game.board[6] = "X";
+    game.currentPlayer = "O";
+
+    assert.equal(chooseComputerAction(game, difficulty, () => 0).type, "placeMark");
+  });
+
+  test(`${difficulty} computer saves a weapon against a single harmless target`, () => {
+    const game = createGame();
+    game.currentPlayer = "O";
+    game.board[0] = { type: "sword", owner: "O" };
+    game.board[1] = "X";
+
+    assert.equal(chooseComputerAction(game, difficulty, () => 0).type, "placeMark");
+  });
+}
+
+test("medium computer activates Illuminati to clear an immediate losing threat", () => {
+  const game = createGame();
+  game.currentPlayer = "O";
+  game.board[0] = "X";
+  game.board[1] = "X";
+  game.board[4] = { type: "triangle", owner: "O" };
+  game.inventory.O.triangle = 0;
+
+  assert.deepEqual(chooseComputerAction(game, "medium", () => 0), {
+    type: "useItem",
+    index: 4,
+  });
+});
+
+for (const difficulty of ["easy", "medium", "hard", "insane"]) {
   test(`${difficulty} computer uses Illuminati when it strongly favors the board`, () => {
     const game = makeGoodTriangleGame();
     const action = chooseComputerAction(game, difficulty, () => 0);
